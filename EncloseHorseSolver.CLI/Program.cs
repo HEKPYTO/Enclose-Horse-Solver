@@ -81,6 +81,9 @@ rootCommand.SetHandler(async (date, submit, levelId, info, username, playerId) =
 
     Console.WriteLine($"Level: {puzzle.name ?? "Unknown"} (Day {puzzle.dayNumber}, ID: {puzzle.id})");
     Console.WriteLine($"Budget: {puzzle.budget} walls");
+    Console.WriteLine("RAW_MAP_START");
+    Console.WriteLine(puzzle.map);
+    Console.WriteLine("RAW_MAP_END");
     Console.WriteLine();
 
     var parser = new MapParser();
@@ -138,8 +141,8 @@ void Visualize(Level level, Solution solution)
             char ch = '.';
 
             if (level.Terrain[idx] == 1) ch = '~';
-            else if (wallSet.Contains(idx)) ch = '#'; // Placed wall
-            else if (level.Walls[idx]) ch = '#'; // Pre-existing wall
+            else if (wallSet.Contains(idx)) ch = '#';
+            else if (level.Walls[idx]) ch = '#';
             else if (idx == level.HorseIdx) ch = 'H';
             else if (solution.EnclosedCells.Contains(idx))
             {

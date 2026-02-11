@@ -17,7 +17,7 @@ public class DailyPuzzle
 
 public class SubmitResult
 {
-    public object score { get; set; } // Can be int or string "?"
+    public object score { get; set; }
     public Stats stats { get; set; }
 }
 

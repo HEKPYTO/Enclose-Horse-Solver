@@ -53,7 +53,7 @@ public class MapParser
                 }
                 else if (ch == '~')
                 {
-                    terrain[idx] = 1; // Water
+                    terrain[idx] = 1;
                 }
                 else if (portalId.HasValue)
                 {
@@ -113,7 +113,7 @@ public class MapParser
 
         for (int i = 0; i < level.Size; i++)
         {
-            if (level.Terrain[i] == 1 || level.Walls[i]) continue; // Skip water and walls
+            if (level.Terrain[i] == 1 || level.Walls[i]) continue;
 
             adj[i] = new List<int>();
             int col = i % level.Cols;

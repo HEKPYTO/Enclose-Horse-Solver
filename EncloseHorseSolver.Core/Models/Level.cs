@@ -6,7 +6,7 @@ public class Level
 {
     public int Cols { get; init; }
     public int Rows { get; init; }
-    public int[] Terrain { get; init; } // 0 = grass, 1 = water
+    public int[] Terrain { get; init; }
     public bool[] Walls { get; init; }
     public bool[] Cherries { get; init; }
     public bool[] Gems { get; init; }

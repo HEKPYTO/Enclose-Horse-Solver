@@ -13,7 +13,6 @@ public class SatSolver
         var model = new CpModel();
         int n = level.Size;
 
-        // Identify toggleable cells (can place wall)
         var toggleable = new List<int>();
         for (int i = 0; i < n; i++)
         {
@@ -26,17 +25,14 @@ public class SatSolver
         }
         var toggleableSet = new HashSet<int>(toggleable);
 
-        // Variables
         var wall = new Dictionary<int, BoolVar>();
         foreach (int i in toggleable)
         {
             wall[i] = model.NewBoolVar($"wall_{i}");
         }
 
-        // Budget constraint
         model.Add(LinearExpr.Sum(wall.Values) <= level.Budget);
 
-        // Enclosed variables
         var nonWater = Enumerable.Range(0, n).Where(i => level.Terrain[i] != 1).ToList();
         var enclosed = new Dictionary<int, BoolVar>();
         foreach (int i in nonWater)
@@ -44,19 +40,15 @@ public class SatSolver
             enclosed[i] = model.NewBoolVar($"enc_{i}");
         }
 
-        // Horse is enclosed
         model.Add(enclosed[level.HorseIdx] == 1);
 
-        // Constraints
         foreach (int i in nonWater)
         {
-            // If wall, then not enclosed
             if (toggleableSet.Contains(i))
             {
                 model.Add(enclosed[i] == 0).OnlyEnforceIf(wall[i]);
             }
 
-            // Edge constraints
             if (level.IsEdge(i))
             {
                 if (toggleableSet.Contains(i))
@@ -70,7 +62,6 @@ public class SatSolver
             }
         }
 
-        // Propagation
         foreach (int i in nonWater)
         {
             if (!enclosed.ContainsKey(i)) continue;
@@ -110,7 +101,6 @@ public class SatSolver
 
         AddConnectivity(model, level, enclosed, wall, toggleableSet, nonWater);
 
-        // Objective
         var objTerms = new List<LinearExpr>();
         foreach (int i in nonWater)
         {
@@ -121,7 +111,6 @@ public class SatSolver
         }
         model.Maximize(LinearExpr.Sum(objTerms));
 
-        // Solve
         var solver = new CpSolver();
         solver.StringParameters = $"max_time_in_seconds:{timeLimitSeconds},num_workers:8";
 
@@ -133,7 +122,6 @@ public class SatSolver
             var enclosedCells = nonWater.Where(i => enclosed.ContainsKey(i) && solver.Value(enclosed[i]) == 1).ToHashSet();
             long score = (long)solver.ObjectiveValue;
 
-            // Verify
             var (verifiedScore, verifiedEnclosed) = BfsVerify(level, placedWalls);
             if (verifiedScore != score)
             {

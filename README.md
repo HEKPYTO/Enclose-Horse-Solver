@@ -1,6 +1,6 @@
 # Enclose Horse Solver
 
-A Practice of .NET 9.0 solver for the daily puzzle game [Enclose Horse](https://enclosehorse.com).
+A practice .NET 10.0 solver for the daily puzzle game [Enclose Horse](https://enclosehorse.com).
 
 This project ports the original logic to C# using Google OR-Tools CP-SAT solver, offering type safety, performance, and cross-platform compatibility.
 
@@ -26,7 +26,7 @@ This project ports the original logic to C# using Google OR-Tools CP-SAT solver,
 
 ## Requirements
 
-*   .NET 9.0 SDK
+*   .NET 10.0 SDK
 *   Git (for pre-commit hooks)
 
 ## Usage
@@ -76,5 +76,3 @@ git config core.hooksPath .githooks
 The pre-commit hook will automatically run:
 1.  **Code Format Check**: Ensures code follows the `.editorconfig` rules.
 2.  **Unit Tests**: Validates that all tests pass.
-
-If any check fails, the commit will be aborted. You can skip checks (not recommended) with `git commit --no-verify`.
