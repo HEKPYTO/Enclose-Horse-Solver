@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EncloseHorseSolver.CLI/EncloseHorseSolver.CLI.csproj" />
+  <Project Path="EncloseHorseSolver.Core/EncloseHorseSolver.Core.csproj" />
+  <Project Path="EncloseHorseSolver.Tests/EncloseHorseSolver.Tests.csproj" />
+</Solution>
