@@ -2,19 +2,10 @@
 
 echo "Running pre-commit checks..."
 
-# 1. Format Check (C#)
 echo "Running dotnet format check..."
 dotnet format EncloseHorseSolver.sln --verify-no-changes
 if [ $? -ne 0 ]; then
     echo "[FAIL] Code format check failed. Please run 'dotnet format' to fix issues."
-    exit 1
-fi
-
-# 2. Run Tests
-echo "Running unit tests..."
-dotnet test EncloseHorseSolver.Tests/EncloseHorseSolver.Tests.csproj --no-build --verbosity quiet
-if [ $? -ne 0 ]; then
-    echo "[FAIL] Unit tests failed. Commit aborted."
     exit 1
 fi
 

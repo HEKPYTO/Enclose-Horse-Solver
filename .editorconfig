@@ -11,7 +11,6 @@ indent_size = 4
 indent_size = 4
 
 [*.cs]
-# C# files
 csharp_style_namespace_declarations = file_scoped
 csharp_style_expression_bodied_methods = false
 csharp_style_expression_bodied_constructors = false
