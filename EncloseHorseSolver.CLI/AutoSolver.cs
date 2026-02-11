@@ -78,7 +78,9 @@ public class AutoSolver
                 break;
             }
 
-            var newLevels = page.levels.Where(l => !_solved.ContainsKey(l.id)).ToList();
+            var newLevels = page.levels
+                .Where(l => l.id != null && !_solved.ContainsKey(l.id))
+                .ToList();
 
             if (newLevels.Count == 0)
             {
@@ -90,10 +92,12 @@ public class AutoSolver
 
                 await Parallel.ForEachAsync(newLevels, options, async (lvl, ct) =>
                 {
+                    if (lvl.id == null) return;
+
                     try
                     {
                         var fullLevel = await _client.FetchLevelAsync(lvl.id);
-                        if (fullLevel == null) return;
+                        if (fullLevel == null || fullLevel.map == null) return;
 
                         var levelModel = parser.Parse(fullLevel.map, fullLevel.budget);
                         var solution = solver.Solve(levelModel);

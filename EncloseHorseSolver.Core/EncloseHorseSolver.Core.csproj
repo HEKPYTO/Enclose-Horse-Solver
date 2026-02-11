@@ -10,4 +10,5 @@
     <PackageReference Include="Google.OrTools" Version="9.15.6755" />
   </ItemGroup>
 
+  <PropertyGroup><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
 </Project>

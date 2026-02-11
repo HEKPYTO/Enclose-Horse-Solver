@@ -13,7 +13,7 @@ public class HorseClient
 {
     private readonly HttpClient _client;
     private readonly string _configPath;
-    private Config _config;
+    private Config _config = null!;
 
     public HorseClient(string configPath = "config.json")
     {
@@ -54,8 +54,8 @@ public class HorseClient
         File.WriteAllText(_configPath, json);
     }
 
-    public string PlayerId => _config.PlayerId;
-    public string PlayerName => _config.PlayerName;
+    public string? PlayerId => _config.PlayerId;
+    public string? PlayerName => _config.PlayerName;
 
     public void SetPlayerName(string name)
     {
@@ -118,7 +118,10 @@ public class HorseClient
 
         var message = new HttpRequestMessage(HttpMethod.Post, $"levels/{levelId}/submit");
         message.Content = JsonContent.Create(request);
-        message.Headers.Add("x-player-id", _config.PlayerId);
+        if (_config.PlayerId != null)
+        {
+            message.Headers.Add("x-player-id", _config.PlayerId);
+        }
 
         try
         {

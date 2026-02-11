@@ -100,9 +100,8 @@ public class MapParser
         var portalGroups = new Dictionary<int, List<int>>();
         for (int i = 0; i < level.Size; i++)
         {
-            if (level.Portals[i].HasValue)
+            if (level.Portals[i] is int pid)
             {
-                int pid = level.Portals[i].Value;
                 if (!portalGroups.ContainsKey(pid))
                 {
                     portalGroups[pid] = new List<int>();
@@ -134,9 +133,8 @@ public class MapParser
                 }
             }
 
-            if (level.Portals[i].HasValue)
+            if (level.Portals[i] is int pid)
             {
-                int pid = level.Portals[i].Value;
                 foreach (int j in portalGroups[pid])
                 {
                     if (j != i)

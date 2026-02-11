@@ -73,7 +73,7 @@ rootCommand.SetHandler(async (date, submit, levelId, info, username, playerId) =
         puzzle = await client.FetchDailyAsync(d);
     }
 
-    if (puzzle == null)
+    if (puzzle == null || puzzle.map == null || puzzle.id == null)
     {
         Console.WriteLine("Failed to fetch puzzle.");
         return;

@@ -4,16 +4,16 @@ namespace EncloseHorseSolver.Core.Models;
 
 public class Level
 {
-    public int Cols { get; init; }
-    public int Rows { get; init; }
-    public int[] Terrain { get; init; }
-    public bool[] Walls { get; init; }
-    public bool[] Cherries { get; init; }
-    public bool[] Gems { get; init; }
-    public bool[] Skulls { get; init; }
-    public int?[] Portals { get; init; }
-    public int HorseIdx { get; init; }
-    public int Budget { get; init; }
+    public required int Cols { get; init; }
+    public required int Rows { get; init; }
+    public required int[] Terrain { get; init; }
+    public required bool[] Walls { get; init; }
+    public required bool[] Cherries { get; init; }
+    public required bool[] Gems { get; init; }
+    public required bool[] Skulls { get; init; }
+    public required int?[] Portals { get; init; }
+    public required int HorseIdx { get; init; }
+    public required int Budget { get; init; }
     public Dictionary<int, List<int>> Adjacency { get; set; } = new();
 
     public int Size => Cols * Rows;

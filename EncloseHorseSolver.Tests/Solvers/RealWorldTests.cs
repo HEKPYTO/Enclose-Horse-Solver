@@ -93,7 +93,7 @@ public class RealWorldTests
 
     [Theory]
     [MemberData(nameof(GetRealWorldLevels))]
-    public void Solve_RealWorldLevels(int budget, int expectedScore, string map)
+    public void Solve_RealWorldLevels(string name, int budget, int expectedScore, string map)
     {
         var parser = new MapParser();
         var level = parser.Parse(map, budget);
@@ -102,7 +102,7 @@ public class RealWorldTests
         var solution = solver.Solve(level);
 
         solution.Status.Should().Match(s => s == "Optimal" || s == "Feasible");
-        solution.Score.Should().Be(expectedScore);
+        solution.Score.Should().Be(expectedScore, $"because level {name} should yield known optimal score");
         solution.EnclosedCells.Should().Contain(level.HorseIdx);
         solution.WallIndices.Count.Should().BeLessThanOrEqualTo(budget);
     }

@@ -23,4 +23,5 @@
     <ProjectReference Include="..\EncloseHorseSolver.Core\EncloseHorseSolver.Core.csproj" />
   </ItemGroup>
 
+  <PropertyGroup><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
 </Project>
