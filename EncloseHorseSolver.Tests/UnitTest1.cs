@@ -1,4 +1,4 @@
-﻿namespace EncloseHorseSolver.Tests;
+namespace EncloseHorseSolver.Tests;
 
 public class UnitTest1
 {

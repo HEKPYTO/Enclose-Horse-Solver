@@ -1,10 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 using EncloseHorseSolver.Core.Models;
 
 namespace EncloseHorseSolver.Core.Services;
@@ -53,7 +53,7 @@ public class HorseClient
         var json = JsonSerializer.Serialize(_config, new JsonSerializerOptions { WriteIndented = true });
         File.WriteAllText(_configPath, json);
     }
-    
+
     public string PlayerId => _config.PlayerId;
     public string PlayerName => _config.PlayerName;
 
@@ -62,7 +62,7 @@ public class HorseClient
         _config.PlayerName = name;
         SaveConfig();
     }
-    
+
     public void SetPlayerId(string id)
     {
         _config.PlayerId = id;
@@ -71,7 +71,7 @@ public class HorseClient
 
     public async Task<DailyPuzzle?> FetchDailyAsync(string dateStr)
     {
-        try 
+        try
         {
             return await _client.GetFromJsonAsync<DailyPuzzle>($"daily/{dateStr}");
         }
@@ -103,8 +103,8 @@ public class HorseClient
         }
         catch (Exception e)
         {
-             Console.WriteLine($"Error fetching community page {page}: {e.Message}");
-             return null;
+            Console.WriteLine($"Error fetching community page {page}: {e.Message}");
+            return null;
         }
     }
 

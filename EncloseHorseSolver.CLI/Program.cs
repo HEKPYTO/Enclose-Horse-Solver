@@ -1,10 +1,9 @@
 using System.CommandLine;
-using EncloseHorseSolver.Core.Services;
-using EncloseHorseSolver.Core.Parsers;
-using EncloseHorseSolver.Core.Solvers;
-using EncloseHorseSolver.Core.Models;
-
 using EncloseHorseSolver.CLI;
+using EncloseHorseSolver.Core.Models;
+using EncloseHorseSolver.Core.Parsers;
+using EncloseHorseSolver.Core.Services;
+using EncloseHorseSolver.Core.Solvers;
 
 var dateOption = new Option<string>("--date", "Date in YYYY-MM-DD format (default: today)");
 var submitOption = new Option<bool>("--submit", "Submit solution to server");
@@ -86,15 +85,15 @@ rootCommand.SetHandler(async (date, submit, levelId, info, username, playerId) =
 
     var parser = new MapParser();
     var level = parser.Parse(puzzle.map, puzzle.budget);
-    
+
     Console.WriteLine($"Grid: {level.Cols}x{level.Rows} ({level.Size} cells)");
     Console.WriteLine($"Horse at index {level.HorseIdx} (row {level.HorseIdx / level.Cols}, col {level.HorseIdx % level.Cols})");
 
     var solver = new SatSolver();
     Console.WriteLine("Solving...");
-    
+
     var solution = solver.Solve(level);
-    
+
     Console.WriteLine($"Status: {solution.Status}");
     Console.WriteLine($"Score: {solution.Score}");
     Console.WriteLine($"Walls placed: {solution.WallIndices.Count}/{puzzle.budget}");
@@ -137,7 +136,7 @@ void Visualize(Level level, Solution solution)
         {
             int idx = r * level.Cols + c;
             char ch = '.';
-            
+
             if (level.Terrain[idx] == 1) ch = '~';
             else if (wallSet.Contains(idx)) ch = '#'; // Placed wall
             else if (level.Walls[idx]) ch = '#'; // Pre-existing wall

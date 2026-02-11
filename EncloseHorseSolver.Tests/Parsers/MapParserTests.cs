@@ -1,7 +1,7 @@
-using Xunit;
-using FluentAssertions;
-using EncloseHorseSolver.Core.Parsers;
 using EncloseHorseSolver.Core.Models;
+using EncloseHorseSolver.Core.Parsers;
+using FluentAssertions;
+using Xunit;
 
 namespace EncloseHorseSolver.Tests.Parsers;
 
@@ -20,10 +20,10 @@ public class MapParserTests
         level.Rows.Should().Be(3);
         level.HorseIdx.Should().Be(0); // H is at 0,0
         level.Budget.Should().Be(5);
-        
+
         // (1,1) is '~', index 1*4 + 1 = 5
         level.Terrain[5].Should().Be(1);
-        
+
         // (1,3) is 'G', index 1*4 + 3 = 7
         level.Gems[7].Should().BeTrue();
 

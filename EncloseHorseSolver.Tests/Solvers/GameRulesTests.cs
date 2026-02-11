@@ -1,8 +1,8 @@
-using Xunit;
-using FluentAssertions;
+using EncloseHorseSolver.Core.Models;
 using EncloseHorseSolver.Core.Parsers;
 using EncloseHorseSolver.Core.Solvers;
-using EncloseHorseSolver.Core.Models;
+using FluentAssertions;
+using Xunit;
 
 namespace EncloseHorseSolver.Tests.Solvers;
 
@@ -16,19 +16,19 @@ public class GameRulesTests
         // . . . .
         // . . . .
         // Budget enough to avoid S.
-        
-        string map = 
+
+        string map =
 @"H.S.
 ....
 ....
 ....";
-        
+
         var parser = new MapParser();
         var level = parser.Parse(map, 10);
         var solver = new SatSolver();
-        
+
         var solution = solver.Solve(level);
-        
+
         int skullIdx = 2; // (0,2)
         solution.EnclosedCells.Should().NotContain(skullIdx);
     }
@@ -43,8 +43,8 @@ public class GameRulesTests
         // . . . . .
         // . 0 G W .
         // . . . . .
-        
-        string map = 
+
+        string map =
 @".....
 .HW0.
 .....
@@ -55,13 +55,13 @@ public class GameRulesTests
         // 0 at (3,1). G at (3,2). W at (3,3).
         // Portal (1,3) is index 8. (3,1) is index 16.
         // G (3,2) is index 17.
-        
+
         var parser = new MapParser();
-        var level = parser.Parse(map, 12); 
+        var level = parser.Parse(map, 12);
         var solver = new SatSolver();
-        
+
         var solution = solver.Solve(level);
-        
+
         int gemIdx = 17;
         solution.EnclosedCells.Should().Contain(gemIdx);
     }

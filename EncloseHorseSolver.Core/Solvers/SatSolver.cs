@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Google.OrTools.Sat;
 using EncloseHorseSolver.Core.Models;
+using Google.OrTools.Sat;
 
 namespace EncloseHorseSolver.Core.Solvers;
 
@@ -17,8 +17,8 @@ public class SatSolver
         var toggleable = new List<int>();
         for (int i = 0; i < n; i++)
         {
-            if (i != level.HorseIdx && level.Terrain[i] != 1 && 
-                !level.Cherries[i] && !level.Gems[i] && !level.Skulls[i] && 
+            if (i != level.HorseIdx && level.Terrain[i] != 1 &&
+                !level.Cherries[i] && !level.Gems[i] && !level.Skulls[i] &&
                 !level.Portals[i].HasValue)
             {
                 toggleable.Add(i);
@@ -53,7 +53,7 @@ public class SatSolver
             // If wall, then not enclosed
             if (toggleableSet.Contains(i))
             {
-                 model.Add(enclosed[i] == 0).OnlyEnforceIf(wall[i]);
+                model.Add(enclosed[i] == 0).OnlyEnforceIf(wall[i]);
             }
 
             // Edge constraints
@@ -124,7 +124,7 @@ public class SatSolver
         // Solve
         var solver = new CpSolver();
         solver.StringParameters = $"max_time_in_seconds:{timeLimitSeconds},num_workers:8";
-        
+
         var status = solver.Solve(model);
 
         if (status == CpSolverStatus.Optimal || status == CpSolverStatus.Feasible)
@@ -171,7 +171,7 @@ public class SatSolver
             if (level.Adjacency.TryGetValue(i, out var neighbors))
             {
                 var validParents = neighbors.Where(j => dist.ContainsKey(j)).ToList();
-                
+
                 if (validParents.Count == 0)
                 {
                     model.Add(enclosed[i] == 0);

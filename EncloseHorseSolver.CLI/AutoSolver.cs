@@ -5,10 +5,10 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using EncloseHorseSolver.Core.Services;
-using EncloseHorseSolver.Core.Parsers;
-using EncloseHorseSolver.Core.Solvers;
 using EncloseHorseSolver.Core.Models;
+using EncloseHorseSolver.Core.Parsers;
+using EncloseHorseSolver.Core.Services;
+using EncloseHorseSolver.Core.Solvers;
 
 namespace EncloseHorseSolver.CLI;
 
@@ -18,7 +18,7 @@ public class AutoSolver
     private readonly HorseClient _client;
     private readonly ConcurrentDictionary<string, bool> _solved;
     private readonly object _fileLock = new object();
-    
+
     public AutoSolver(HorseClient client)
     {
         _client = client;
@@ -100,8 +100,8 @@ public class AutoSolver
 
                         if (solution.WallIndices.Count == 0 && solution.Score == 0)
                         {
-                             Console.WriteLine($"[{lvl.id}] No solution found");
-                             return;
+                            Console.WriteLine($"[{lvl.id}] No solution found");
+                            return;
                         }
 
                         Console.WriteLine($"[{lvl.id}] Solved (Score: {solution.Score})");
@@ -111,7 +111,7 @@ public class AutoSolver
                         {
                             var serverScore = result.score ?? "?";
                             Console.WriteLine($"[{lvl.id}] Submitted as '{_client.PlayerName}'. Server score: {serverScore}");
-                            
+
                             string status = "OPTIMAL";
                             if (serverScore.ToString() != solution.Score.ToString())
                             {

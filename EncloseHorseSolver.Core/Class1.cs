@@ -1,4 +1,4 @@
-﻿namespace EncloseHorseSolver.Core;
+namespace EncloseHorseSolver.Core;
 
 public class Class1
 {
