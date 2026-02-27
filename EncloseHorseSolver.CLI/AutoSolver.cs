@@ -1,11 +1,4 @@
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using EncloseHorseSolver.Core.Models;
 using EncloseHorseSolver.Core.Parsers;
 using EncloseHorseSolver.Core.Services;
 using EncloseHorseSolver.Core.Solvers;
@@ -53,7 +46,7 @@ public class AutoSolver
         _solved[levelId] = true;
     }
 
-    public async Task RunAsync(int concurrency, string username)
+    public async Task RunAsync(int concurrency, string? username)
     {
         if (!string.IsNullOrEmpty(username))
         {

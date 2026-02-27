@@ -1,7 +1,6 @@
 using EncloseHorseSolver.Core.Models;
 using EncloseHorseSolver.Core.Parsers;
 using FluentAssertions;
-using Xunit;
 
 namespace EncloseHorseSolver.Tests.Parsers;
 

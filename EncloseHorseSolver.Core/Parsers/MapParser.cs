@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using EncloseHorseSolver.Core.Models;
 
 namespace EncloseHorseSolver.Core.Parsers;

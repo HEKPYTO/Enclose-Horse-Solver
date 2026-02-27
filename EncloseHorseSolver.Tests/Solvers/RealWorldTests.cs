@@ -1,8 +1,6 @@
-using System.Collections.Generic;
 using EncloseHorseSolver.Core.Parsers;
 using EncloseHorseSolver.Core.Solvers;
 using FluentAssertions;
-using Xunit;
 
 namespace EncloseHorseSolver.Tests.Solvers;
 

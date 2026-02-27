@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using EncloseHorseSolver.Core.Models;
 using Google.OrTools.Sat;
 
@@ -16,7 +13,7 @@ public class SatSolver
         var toggleable = new List<int>();
         for (int i = 0; i < n; i++)
         {
-            if (i != level.HorseIdx && level.Terrain[i] != 1 &&
+            if (i != level.HorseIdx && level.Terrain[i] != 1 && !level.Walls[i] &&
                 !level.Cherries[i] && !level.Gems[i] && !level.Skulls[i] &&
                 !level.Portals[i].HasValue)
             {
@@ -33,7 +30,7 @@ public class SatSolver
 
         model.Add(LinearExpr.Sum(wall.Values) <= level.Budget);
 
-        var nonWater = Enumerable.Range(0, n).Where(i => level.Terrain[i] != 1).ToList();
+        var nonWater = Enumerable.Range(0, n).Where(i => level.Terrain[i] != 1 && !level.Walls[i]).ToList();
         var enclosed = new Dictionary<int, BoolVar>();
         foreach (int i in nonWater)
         {

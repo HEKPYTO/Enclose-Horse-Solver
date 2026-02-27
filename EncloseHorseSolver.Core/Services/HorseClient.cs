@@ -1,10 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
-using System.Threading.Tasks;
 using EncloseHorseSolver.Core.Models;
 
 namespace EncloseHorseSolver.Core.Services;
@@ -43,7 +38,7 @@ public class HorseClient
 
         if (string.IsNullOrEmpty(_config.PlayerId))
         {
-            _config.PlayerId = Guid.NewGuid().ToString("N").Substring(0, 16);
+            _config.PlayerId = Guid.NewGuid().ToString("N")[..16];
             SaveConfig();
         }
     }

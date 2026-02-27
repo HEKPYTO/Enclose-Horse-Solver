@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace EncloseHorseSolver.Core.Models;
 
 public class Level
